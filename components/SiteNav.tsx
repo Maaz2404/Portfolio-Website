@@ -34,6 +34,8 @@ export default function SiteNav() {
 
         <a
           href={bookingHref()}
+          target="_blank"
+          rel="noopener noreferrer"
           className="hidden md:inline-flex items-center rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-white hover:bg-accent-dark transition-colors"
         >
           Book a call
@@ -70,6 +72,8 @@ export default function SiteNav() {
           ))}
           <a
             href={bookingHref()}
+          target="_blank"
+          rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             className="inline-flex justify-center rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-white"
           >

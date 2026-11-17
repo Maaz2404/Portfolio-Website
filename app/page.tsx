@@ -93,6 +93,8 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href={bookingHref()}
+          target="_blank"
+          rel="noopener noreferrer"
                 className="inline-flex items-center rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white hover:bg-accent-dark transition-colors"
               >
                 Book a call
@@ -353,6 +355,8 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href={bookingHref()}
+          target="_blank"
+          rel="noopener noreferrer"
                   className="inline-flex items-center rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white hover:bg-accent-dark transition-colors"
                 >
                   Book a call

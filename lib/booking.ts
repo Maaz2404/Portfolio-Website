@@ -1,5 +1,4 @@
-// TODO: replace with a real Calendly (or similar) scheduling link once set up.
-export const CALENDLY_URL = "";
+export const CALENDLY_URL = "https://calendly.com/maazahmad2404/30min";
 
 export function bookingHref() {
   return CALENDLY_URL || "#contact";

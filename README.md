@@ -20,9 +20,8 @@ Open http://localhost:3000
 
 ## Before going live
 
-- **Calendly link**: open `lib/booking.ts` and set `CALENDLY_URL` to your real
-  scheduling link. Until then, every "Book a call" button just scrolls to the
-  contact section.
+- **Calendly link**: set in `lib/booking.ts` (`CALENDLY_URL`);
+  every "Book a call" button uses it.
 - **Testimonials**: `app/page.tsx` → `TESTIMONIALS` array — swap the two
   placeholder quotes for real client feedback when you have it.
 - **Demo video**: `public/demo.mp4` — swap in an updated cut any time by
