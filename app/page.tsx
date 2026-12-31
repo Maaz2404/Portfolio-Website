@@ -33,44 +33,120 @@ const STEPS = [
   },
 ];
 
+const CASE_STUDIES = [
+  {
+    id: "outreach-engine",
+    eyebrow: "Featured · Live on Azure VM",
+    title: "AI Cold Email Outreach Engine",
+    subtitle:
+      "Self-hosted, end-to-end B2B outreach platform — from ICP lead discovery and AI personalization to multi-mailbox sending, thread follow-ups, and IMAP reply triage.",
+    videoSrc: "/outreach-demo.mp4",
+    poster: "/outreach-poster.png",
+    metrics: [
+      "570+ leads emailed",
+      "4 connected mailboxes",
+      "90s IMAP reply sync",
+      "24/7 Azure scheduler",
+    ],
+    stack: [
+      "Next.js 16",
+      "SQLite",
+      "SMTP + IMAP",
+      "Google Sheets API",
+      "Multi-LLM",
+      "Azure VM + Caddy",
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        body: "Off-the-shelf outreach tools charge per mailbox, force CSV exports out of your CRM/Sheets, and offer generic merge-tag templates that land in spam or break thread continuity on follow-ups.",
+      },
+      {
+        heading: "The system",
+        body: "Built a single-user production engine on an Azure VM behind Caddy HTTPS. It reads leads live from Google Sheets (zero duplicate DB), drafts hyper-personalized emails via a multi-provider LLM fallback chain, splits volume equally across mailboxes with timezone-aware business hours and randomized intervals, and polls IMAP every 90 seconds to classify replies and tick Sheet checkboxes automatically.",
+      },
+      {
+        heading: "Built-in guardrails",
+        body: "Per-mailbox daily soft limits and hard caps, automatic 5xx bounce suppression, thread-aware Fit-ordered follow-ups that cancel on any reply, and encrypted credential storage.",
+      },
+    ],
+  },
+  {
+    id: "whatsapp-ordering",
+    eyebrow: "Case study · Live in production",
+    title: "AI WhatsApp Ordering Assistant",
+    subtitle:
+      "Built for a restaurant business in Pakistan, currently live and taking real customer orders over WhatsApp.",
+    videoSrc: "/demo.mp4",
+    poster: undefined,
+    metrics: [
+      "24/7 WhatsApp ordering",
+      "Zero manual order entry",
+      "Multi-branch ready",
+    ],
+    stack: ["WhatsApp API", "LLM Qualification", "Order Routing", "Node.js"],
+    sections: [
+      {
+        heading: "The problem",
+        body: "Restaurants take orders over WhatsApp by hand — someone reading messages, typing them into a system, and missing orders or making mistakes during a busy rush.",
+      },
+      {
+        heading: "The system",
+        body: "An AI assistant reads incoming WhatsApp messages, understands the order in plain language, confirms it with the customer, and passes it straight into the restaurant's system — no manual typing required.",
+      },
+      {
+        heading: "Where it's headed",
+        body: "Built to scale past a single location — the same assistant can handle order volume for restaurants across an entire city without adding staff.",
+      },
+    ],
+  },
+];
+
 const PROJECTS = [
   {
     title: "DeBug Relay",
     role: "Team lead, hackathon build",
-    body: "A code debugging platform built with Express, Next.js, Redis, and WebSockets, supporting 20 concurrent participants.",
+    stack: ["Next.js", "Express", "Redis", "WebSockets"],
+    body: "A real-time code debugging platform supporting 20 concurrent participants with live state synchronization.",
   },
   {
     title: "FootBook",
     role: "Solo build",
-    body: "A football match journaling platform with a normalized PostgreSQL schema for competitions, matches, squads, and reviews.",
+    stack: ["PostgreSQL", "Full-stack"],
+    body: "A football match journaling platform with a normalized relational schema for competitions, matches, squads, and reviews.",
   },
   {
     title: "YouTube RAG Assistant",
     role: "Chrome extension",
-    body: "Transcribes YouTube videos and answers questions over them using a LangChain, Pinecone, and Gemini pipeline.",
+    stack: ["LangChain", "Pinecone", "Gemini"],
+    body: "Transcribes YouTube videos and answers timestamped questions over them using a retrieval-augmented generation pipeline.",
   },
   {
     title: "E-Commerce Platform",
     role: "Solo build",
-    body: "Product browsing, carts, and checkout with concurrency-safe REST APIs for product and order management.",
+    stack: ["REST API", "Concurrency-safe"],
+    body: "Product browsing, carts, and checkout with concurrency-safe REST APIs for inventory and order management.",
   },
   {
     title: "CodeTrackr",
     role: "Solo build",
-    body: "An AI planner that turns ideas into structured project timelines and tracks development progress.",
+    stack: ["AI Planning", "Web App"],
+    body: "An AI planner that turns rough product ideas into structured project timelines and tracks development progress.",
   },
 ];
 
-const TESTIMONIALS = [
+const PRINCIPLES = [
   {
-    quote:
-      "Working with Maaz meant we stopped losing orders during our dinner rush. It just works, night after night.",
-    role: "Founder, Restaurant Business",
+    title: "Built around your existing tools",
+    body: "Whether your data lives in Google Sheets, WhatsApp, or IMAP/SMTP mailboxes, automations plug straight into how your team already works.",
   },
   {
-    quote:
-      "He understood exactly what we needed and built it fast, with no long back-and-forth or wasted meetings.",
-    role: "Operations Lead, Retail Startup",
+    title: "Engineered for real edge cases",
+    body: "Retries, rate limits, bounce suppression, timezone windows, and graceful LLM fallbacks — designed to run unattended 24/7.",
+  },
+  {
+    title: "Fast path from discovery to live",
+    body: "Clear scope, direct communication with the engineer building your system, and working software tested on real conversations before launch.",
   },
 ];
 
@@ -185,66 +261,92 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Featured case study */}
+        {/* Featured case studies */}
         <section id="work" className="border-t border-line bg-bg-soft">
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-            <div className="reveal max-w-lg">
-              <h2 className="text-[1.7rem] md:text-[2rem] font-semibold text-ink">
-                Case study: AI WhatsApp ordering assistant
+            <div className="reveal max-w-xl">
+              <span className="text-[13px] font-semibold uppercase tracking-wider text-accent">
+                Selected Work
+              </span>
+              <h2 className="mt-2 text-[1.7rem] md:text-[2rem] font-semibold text-ink">
+                Production systems, live in the wild
               </h2>
               <p className="mt-3 text-[16px] text-ink-soft leading-relaxed">
-                Built for a restaurant business in Pakistan, currently live
-                and taking real orders.
+                Real automations built end to end — running daily on real
+                conversations, real mailboxes, and real orders.
               </p>
             </div>
 
-            <div className="mt-12 grid md:grid-cols-2 gap-10 items-start">
-              <div className="reveal rounded-2xl overflow-hidden border border-line bg-black">
-                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="w-full aspect-video"
+            <div className="mt-14 space-y-20">
+              {CASE_STUDIES.map((study, idx) => (
+                <article
+                  key={study.id}
+                  className={idx > 0 ? "pt-16 border-t border-line" : ""}
                 >
-                  <source src="/demo.mp4" type="video/mp4" />
-                  Your browser doesn't support embedded video.
-                </video>
-              </div>
+                  <div className="reveal max-w-2xl">
+                    <span className="inline-flex items-center rounded-full bg-accent-tint px-3 py-1 text-[12px] font-semibold text-accent-dark">
+                      {study.eyebrow}
+                    </span>
+                    <h3 className="mt-3 text-[1.45rem] md:text-[1.75rem] font-semibold text-ink">
+                      {study.title}
+                    </h3>
+                    <p className="mt-2.5 text-[15.5px] text-ink-soft leading-relaxed">
+                      {study.subtitle}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {study.metrics.map((m) => (
+                        <span
+                          key={m}
+                          className="inline-flex items-center rounded-full border border-line bg-bg px-3 py-1 text-[13px] font-medium text-ink"
+                        >
+                          {m}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
-              <div className="reveal space-y-6">
-                <div>
-                  <h3 className="text-[15px] font-semibold text-ink">
-                    The problem
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-                    Restaurants take orders over WhatsApp by hand — someone
-                    reading messages, typing them into a system, and missing
-                    orders or making mistakes during a busy rush.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-[15px] font-semibold text-ink">
-                    The system
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-                    An AI assistant reads incoming WhatsApp messages,
-                    understands the order in plain language, confirms it with
-                    the customer, and passes it straight into the
-                    restaurant's system — no manual typing required.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-[15px] font-semibold text-ink">
-                    Where it's headed
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
-                    Built to scale past a single location — the same
-                    assistant can handle order volume for restaurants across
-                    an entire city without adding staff.
-                  </p>
-                </div>
-              </div>
+                  <div className="mt-8 grid md:grid-cols-2 gap-10 items-start">
+                    <div className="reveal space-y-4">
+                      <div className="rounded-2xl overflow-hidden border border-line bg-black shadow-sm">
+                        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          poster={study.poster}
+                          className="w-full aspect-video"
+                        >
+                          <source src={study.videoSrc} type="video/mp4" />
+                          Your browser doesn't support embedded video.
+                        </video>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {study.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md bg-bg border border-line px-2.5 py-1 text-[12px] font-medium text-ink-soft"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="reveal space-y-5">
+                      {study.sections.map((sec) => (
+                        <div key={sec.heading}>
+                          <h4 className="text-[15px] font-semibold text-ink">
+                            {sec.heading}
+                          </h4>
+                          <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">
+                            {sec.body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -265,56 +367,60 @@ export default function Home() {
               {PROJECTS.map((project) => (
                 <div
                   key={project.title}
-                  className="reveal rounded-2xl border border-line p-6"
+                  className="reveal rounded-2xl border border-line p-6 flex flex-col justify-between"
                 >
-                  <h3 className="text-[16px] font-semibold text-ink">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 text-[13px] text-ink-faint">
-                    {project.role}
-                  </p>
-                  <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">
-                    {project.body}
-                  </p>
+                  <div>
+                    <h3 className="text-[16px] font-semibold text-ink">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1 text-[13px] text-ink-faint">
+                      {project.role}
+                    </p>
+                    <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">
+                      {project.body}
+                    </p>
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.stack.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-bg-soft border border-line px-2 py-0.5 text-[12px] text-ink-soft"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section id="testimonials" className="border-t border-line bg-bg-soft">
+        {/* Why teams work with me */}
+        <section id="principles" className="border-t border-line bg-bg-soft">
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
             <div className="reveal max-w-lg">
               <h2 className="text-[1.7rem] md:text-[2rem] font-semibold text-ink">
-                What clients say
+                Built for production, not demos
               </h2>
-              <p className="mt-3 text-[15px] text-ink-faint leading-relaxed">
-                Placeholder quotes — swapped for real ones as projects wrap up.
+              <p className="mt-3 text-[16px] text-ink-soft leading-relaxed">
+                Every system is scoped for reliability, low maintenance, and
+                measurable time saved.
               </p>
             </div>
 
-            <div className="mt-12 grid md:grid-cols-2 gap-6">
-              {TESTIMONIALS.map((t) => (
+            <div className="mt-12 grid md:grid-cols-3 gap-6">
+              {PRINCIPLES.map((item) => (
                 <div
-                  key={t.role}
+                  key={item.title}
                   className="reveal rounded-2xl bg-bg border border-line p-7"
                 >
-                  <p className="text-[16px] leading-relaxed text-ink">
-                    "{t.quote}"
+                  <h3 className="text-[17px] font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
+                    {item.body}
                   </p>
-                  <div className="mt-6 flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-full bg-accent-tint text-accent-dark flex items-center justify-center text-[13px] font-semibold">
-                      {t.role
-                        .split(" ")
-                        .map((w) => w[0])
-                        .slice(0, 2)
-                        .join("")}
-                    </div>
-                    <span className="text-[14px] text-ink-soft">
-                      {t.role}
-                    </span>
-                  </div>
                 </div>
               ))}
             </div>
@@ -329,12 +435,13 @@ export default function Home() {
                 About
               </h2>
               <p className="mt-5 text-[16px] leading-relaxed text-ink-soft">
-                I'm a Software Engineering student at FAST-NUCES in Karachi,
-                and I build AI systems for a living — RAG pipelines, chat
-                automations, and the workflows businesses actually run on. I
-                got into this because I like watching a repetitive, manual
-                process disappear into something that just runs itself, and
-                I've kept building since.
+                I design and ship production AI systems and full-stack
+                automation tools — WhatsApp ordering assistants, multi-mailbox
+                outreach engines, RAG pipelines, and internal workflows that
+                businesses run on every day. Based in Karachi while completing
+                my Software Engineering degree at FAST-NUCES, I focus on turning
+                repetitive manual operations into reliable software that runs
+                itself.
               </p>
             </div>
           </div>
@@ -352,20 +459,20 @@ export default function Home() {
                 automation like this makes sense for you.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-5">
                 <a
                   href={bookingHref()}
-          target="_blank"
-          rel="noopener noreferrer"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white hover:bg-accent-dark transition-colors"
                 >
                   Book a call
                 </a>
                 <a
-                  href="mailto:maazahmad2404@gmail.com"
+                  href="mailto:maaz@synconnekt.com"
                   className="text-[15px] text-ink-soft hover:text-ink transition-colors"
                 >
-                  maazahmad2404@gmail.com
+                  maaz@synconnekt.com
                 </a>
                 <a
                   href="https://linkedin.com/in/maazahmad24"
@@ -374,6 +481,14 @@ export default function Home() {
                   className="text-[15px] text-ink-soft hover:text-ink transition-colors"
                 >
                   LinkedIn
+                </a>
+                <a
+                  href="https://github.com/Maaz2404"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[15px] text-ink-soft hover:text-ink transition-colors"
+                >
+                  GitHub
                 </a>
               </div>
             </div>

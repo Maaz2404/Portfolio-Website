@@ -5,8 +5,8 @@ import { bookingHref } from "@/lib/booking";
 
 const LINKS = [
   { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
-  { href: "#testimonials", label: "Testimonials" },
+  { href: "#work", label: "Case studies" },
+  { href: "#projects", label: "Projects" },
   { href: "#about", label: "About" },
 ];
 

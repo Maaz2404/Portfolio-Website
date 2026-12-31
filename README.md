@@ -22,9 +22,7 @@ Open http://localhost:3000
 
 - **Calendly link**: set in `lib/booking.ts` (`CALENDLY_URL`);
   every "Book a call" button uses it.
-- **Testimonials**: `app/page.tsx` → `TESTIMONIALS` array — swap the two
-  placeholder quotes for real client feedback when you have it.
-- **Demo video**: `public/demo.mp4` — swap in an updated cut any time by
-  replacing the file (keep the same filename, or update the `<source>` path
-  in the case study section of `app/page.tsx`).
+- **Demo videos**: `public/outreach-demo.mp4` (with `public/outreach-poster.png`)
+  and `public/demo.mp4` — swap in updated cuts any time by replacing the files
+  (or updating `CASE_STUDIES` in `app/page.tsx`).
 - **Profile photo**: `public/profile.png`.
