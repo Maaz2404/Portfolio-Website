@@ -1,4 +1,4 @@
-# Maaz Ahmad — Portfolio / Sales Page
+# Maaz Ahmad | Portfolio / Sales Page
 
 Built with Next.js (App Router) + Tailwind CSS v4.
 
@@ -23,6 +23,7 @@ Open http://localhost:3000
 - **Calendly link**: set in `lib/booking.ts` (`CALENDLY_URL`);
   every "Book a call" button uses it.
 - **Demo videos**: `public/outreach-demo.mp4` (with `public/outreach-poster.png`)
-  and `public/demo.mp4` — swap in updated cuts any time by replacing the files
+  and `public/demo.mp4`. Swap in updated cuts any time by replacing the files
   (or updating `CASE_STUDIES` in `app/page.tsx`).
+- **Resume files**: `public/Maaz_Ahmad_Resume.pdf` and `public/Maaz_Ahmad_Resume.docx`.
 - **Profile photo**: `public/profile.png`.

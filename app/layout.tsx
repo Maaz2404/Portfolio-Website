@@ -16,23 +16,30 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://maazahmad.tech"),
-  title: "Maaz Ahmad — AI Systems & Automation Engineer",
+  title: "Maaz Ahmad | AI Systems & Automation",
   description:
-    "I build production AI systems that automate customer conversations, ordering, and B2B outreach — saving teams hours every day without adding headcount.",
+    "Automate the processes that run your business, so you can set up even more processes that save your time and make you more money.",
   openGraph: {
-    title: "Maaz Ahmad — AI Systems & Automation Engineer",
+    title: "Maaz Ahmad | AI Systems & Automation",
     description:
-      "Production AI ordering assistants, multi-mailbox outreach engines, and custom RAG workflows.",
+      "AI ordering assistants, automated outreach systems, and custom business workflows that run around the clock.",
     url: "https://maazahmad.tech",
     siteName: "Maaz Ahmad",
     type: "website",
-    images: [{ url: "/outreach-poster.png", width: 1280, height: 720, alt: "Maaz Ahmad — AI Systems Portfolio" }],
+    images: [
+      {
+        url: "/outreach-poster.png",
+        width: 1280,
+        height: 720,
+        alt: "Maaz Ahmad AI Systems Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maaz Ahmad — AI Systems & Automation Engineer",
+    title: "Maaz Ahmad | AI Systems & Automation",
     description:
-      "Production AI ordering assistants, multi-mailbox outreach engines, and custom RAG workflows.",
+      "AI ordering assistants, automated outreach systems, and custom business workflows that run around the clock.",
     images: ["/outreach-poster.png"],
   },
 };
